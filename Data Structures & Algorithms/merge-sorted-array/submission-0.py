@@ -1,0 +1,25 @@
+class Solution:
+    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+        nums3=[]
+        i,j=0,0
+
+        if m==0:
+            nums1[:]=nums2
+        elif n==0:
+            return
+        while i<m and j<n:
+            if nums1[i]>=nums2[j]:
+                nums3.append(nums2[j])
+                j+=1
+            else:
+                nums3.append(nums1[i])
+                i+=1
+        while i<m:
+            nums3.append(nums1[i])
+            i+=1
+        while j<n:
+            nums3.append(nums2[j])
+            j+=1
+        
+        nums1[:]=nums3
+        
